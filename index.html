@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังสื่อการสอน - โรงเรียนน้ำพองศึกษา</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Sarabun', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .fade-in { 
+            animation: fadeIn 0.8s ease-out; 
+        }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .hover-scale { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .hover-scale:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .floating-animation {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .search-focus:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="glass-effect shadow-2xl">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-gradient-to-r from-purple-500 to-indigo-600 p-4 rounded-2xl shadow-lg floating-animation">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-bold gradient-text mb-2">คลังสื่อการสอน</h1>
+                        <p class="text-gray-600 text-base sm:text-lg">โรงเรียนน้ำพองศึกษา</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 text-sm sm:text-base max-w-2xl">
+                    ค้นหาและเข้าถึงสื่อการสอนที่หลากหลาย เพื่อการเรียนรู้ที่มีประสิทธิภาพ
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Search and Filter Section -->
+        <div class="glass-effect rounded-2xl shadow-2xl p-6 sm:p-8 mb-8 fade-in hover-scale">
+            <div class="mb-6">
+                <h2 class="text-xl sm:text-2xl font-semibold gradient-text mb-2">🔍 ค้นหาสื่อการสอน</h2>
+                <p class="text-gray-600 text-sm">ใช้ตัวกรองด้านล่างเพื่อค้นหาสื่อที่ต้องการ</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            ค้นหาสื่อ
+                        </span>
+                    </label>
+                    <input type="text" id="searchInput" placeholder="พิมพ์ชื่อสื่อที่ต้องการ..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 search-focus bg-white/80">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            วิชา
+                        </span>
+                    </label>
+                    <input type="text" id="subjectFilter" placeholder="เช่น คณิตศาสตร์, ฟิสิกส์..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-300 search-focus bg-white/80">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                            ระดับชั้น
+                        </span>
+                    </label>
+                    <select id="gradeFilter" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 bg-white/80">
+                        <option value="">ทุกระดับชั้น</option>
+                        <option value="ม.1">ม.1</option>
+                        <option value="ม.2">ม.2</option>
+                        <option value="ม.3">ม.3</option>
+                        <option value="ม.4">ม.4</option>
+                        <option value="ม.5">ม.5</option>
+                        <option value="ม.6">ม.6</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2"></path>
+                            </svg>
+                            ประเภทสื่อ
+                        </span>
+                    </label>
+                    <select id="typeFilter" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-300 bg-white/80">
+                        <option value="">ทุกประเภท</option>
+                        <option value="วิดีโอ">📹 วิดีโอ</option>
+                        <option value="เอกสาร">📄 เอกสาร</option>
+                        <option value="รูปภาพ">🖼️ รูปภาพ</option>
+                        <option value="เสียง">🎵 เสียง</option>
+                        <option value="เกม">🎮 เกม</option>
+                        <option value="แบบทดสอบ">📝 แบบทดสอบ</option>
+                        <option value="เว็บไซต์">🌐 เว็บไซต์</option>
+                        <option value="มัลติมีเดีย">🎬 มัลติมีเดีย</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media List -->
+        <div class="glass-effect rounded-2xl shadow-2xl overflow-hidden fade-in hover-scale">
+            <div class="px-6 sm:px-8 py-6 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 border-b border-white/20">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold gradient-text mb-2">📚 รายการสื่อการสอน</h2>
+                        <p class="text-gray-600 text-sm">จำนวนสื่อทั้งหมด: <span id="totalCount" class="font-bold text-purple-600">0</span> รายการ</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0">
+                        <div class="flex items-center space-x-2 text-sm text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>คลิกเพื่อเข้าถึงสื่อ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gradient-to-r from-gray-50 to-gray-100">
+                        <tr>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+                                    </svg>
+                                    รหัสสื่อ
+                                </span>
+                            </th>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider hidden sm:table-cell">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4m-6 0h6m-6 0a1 1 0 00-1 1v10a1 1 0 001 1h6a1 1 0 001-1V8a1 1 0 00-1-1"></path>
+                                    </svg>
+                                    วันที่
+                                </span>
+                            </th>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                    วิชา
+                                </span>
+                            </th>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider hidden lg:table-cell">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                                    </svg>
+                                    ระดับ
+                                </span>
+                            </th>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider hidden md:table-cell">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2"></path>
+                                    </svg>
+                                    ประเภท
+                                </span>
+                            </th>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    ชื่อสื่อ
+                                </span>
+                            </th>
+                            <th class="px-4 sm:px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                    เข้าถึง
+                                </span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="mediaTableBody" class="bg-white/50 divide-y divide-gray-200/50">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-16 glass-effect border-t border-white/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="bg-gradient-to-r from-purple-500 to-indigo-600 p-3 rounded-xl shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-6m-2-5a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-gray-700 font-medium">
+                        จัดทำโดย <span class="font-bold gradient-text">นายรุ่งโรจน์ มั่งคำ</span>
+                    </p>
+                    <p class="text-gray-600 text-sm">
+                        <span class="inline-flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-6m-2-5a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            โรงเรียนน้ำพองศึกษา
+                        </span>
+                    </p>
+                    <div class="flex items-center justify-center space-x-4 mt-4 pt-4 border-t border-gray-200/50">
+                        <div class="flex items-center text-xs text-gray-500">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            อัพเดทล่าสุด: <span id="lastUpdate" class="ml-1 font-medium">-</span>
+                        </div>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            เวอร์ชั่น 2.0
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="fixed top-4 right-4 z-50"></div>
+
+    <script>
+        // Google Apps Script URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwddMIyglM3oogsMf0TQA7bDwpQJoh_1BjS7RUIVNcPZZZ3KLh6VR5wuDYfysh3M0GF/exec';
+        
+        let mediaData = [];
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const subjectFilter = document.getElementById('subjectFilter');
+        const gradeFilter = document.getElementById('gradeFilter');
+        const typeFilter = document.getElementById('typeFilter');
+        const mediaTableBody = document.getElementById('mediaTableBody');
+        const totalCount = document.getElementById('totalCount');
+
+        // Event Listeners สำหรับการค้นหา
+        searchInput.addEventListener('input', filterData);
+        searchInput.addEventListener('keyup', filterData);
+        
+        subjectFilter.addEventListener('input', filterData);
+        subjectFilter.addEventListener('keyup', filterData);
+        
+        gradeFilter.addEventListener('change', filterData);
+        typeFilter.addEventListener('change', filterData);
+
+        // Load data from Google Sheets
+        async function loadData() {
+            try {
+                showMessage('กำลังโหลดข้อมูล...', 'info');
+                console.log('Fetching data from:', SCRIPT_URL);
+                
+                const response = await fetch(`${SCRIPT_URL}?action=getAllMedia`);
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const responseText = await response.text();
+                console.log('Raw response:', responseText);
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('JSON parse error:', parseError);
+                    showMessage('ข้อมูลที่ได้รับไม่ถูกต้อง กรุณาตรวจสอบ Google Apps Script', 'error');
+                    return;
+                }
+                
+                console.log('Parsed data:', data);
+                
+                if (data && Array.isArray(data)) {
+                    mediaData = data;
+                    console.log('📊 Loaded media data:', mediaData.length, 'items');
+                    renderTable();
+                    showMessage('โหลดข้อมูลเรียบร้อยแล้ว', 'success');
+                } else if (data && data.error) {
+                    showMessage('ข้อผิดพลาดจาก Google Sheets: ' + data.error, 'error');
+                } else {
+                    console.log('Data structure:', typeof data, data);
+                    mediaData = [];
+                    renderTable();
+                    showMessage('ยังไม่มีข้อมูลสื่อการสอน', 'info');
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showMessage(`เกิดข้อผิดพลาด: ${error.message}`, 'error');
+                // ใช้ข้อมูลทดสอบเมื่อไม่สามารถโหลดข้อมูลจริงได้
+                addTestData();
+            }
+        }
+
+        function filterData() {
+            console.log('🔍 filterData() เริ่มทำงาน');
+            
+            // ตรวจสอบว่ามีข้อมูลหรือไม่
+            if (!mediaData || mediaData.length === 0) {
+                console.log('❌ ไม่มีข้อมูลให้กรอง');
+                renderTable([]);
+                return;
+            }
+
+            // ดึงค่าจากช่องค้นหา
+            let searchValue = '';
+            let subjectValue = '';
+            let gradeValue = '';
+            let typeValue = '';
+
+            try {
+                searchValue = document.getElementById('searchInput').value || '';
+                subjectValue = document.getElementById('subjectFilter').value || '';
+                gradeValue = document.getElementById('gradeFilter').value || '';
+                typeValue = document.getElementById('typeFilter').value || '';
+            } catch (error) {
+                console.error('Error getting filter values:', error);
+                return;
+            }
+
+            const search = searchValue.toLowerCase().trim();
+            const subject = subjectValue.toLowerCase().trim();
+            const grade = gradeValue.trim();
+            const type = typeValue.trim();
+
+            console.log('🔍 เงื่อนไขการค้นหา:', { 
+                search: `"${search}"`, 
+                subject: `"${subject}"`, 
+                grade: `"${grade}"`, 
+                type: `"${type}"` 
+            });
+
+            // กรองข้อมูล
+            const filtered = mediaData.filter(media => {
+                if (!media) {
+                    console.log('❌ Media object is null/undefined');
+                    return false;
+                }
+
+                // ตรวจสอบชื่อสื่อ
+                let titleMatch = true;
+                if (search !== '') {
+                    const mediaTitle = media.title ? media.title.toString().toLowerCase() : '';
+                    titleMatch = mediaTitle.includes(search);
+                }
+                
+                // ตรวจสอบวิชา
+                let subjectMatch = true;
+                if (subject !== '') {
+                    const mediaSubject = media.subject ? media.subject.toString().toLowerCase() : '';
+                    subjectMatch = mediaSubject.includes(subject);
+                }
+                
+                // ตรวจสอบระดับชั้น
+                let gradeMatch = true;
+                if (grade !== '') {
+                    const mediaGrade = media.grade ? media.grade.toString() : '';
+                    gradeMatch = mediaGrade === grade;
+                }
+                
+                // ตรวจสอบประเภทสื่อ
+                let typeMatch = true;
+                if (type !== '') {
+                    const mediaType = media.type ? media.type.toString() : '';
+                    typeMatch = mediaType === type;
+                }
+
+                return titleMatch && subjectMatch && gradeMatch && typeMatch;
+            });
+
+            console.log(`✅ ผลการกรอง: ${filtered.length} จาก ${mediaData.length} รายการ`);
+            
+            // แสดงผลในตาราง
+            renderTable(filtered);
+        }
+
+        function renderTable(data = mediaData) {
+            console.log('🎨 Rendering table with', data.length, 'items');
+            totalCount.textContent = data.length;
+            
+            if (data.length === 0) {
+                mediaTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <p class="text-lg font-medium">ไม่พบข้อมูลสื่อการสอน</p>
+                            <p class="text-sm">ลองเปลี่ยนเงื่อนไขการค้นหา</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            mediaTableBody.innerHTML = data.map(media => `
+                <tr class="hover:bg-white/70 transition-all duration-300 hover:shadow-md">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-sm">
+                            ${media.id || 'N/A'}
+                        </span>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4"></path>
+                            </svg>
+                            ${media.date ? new Date(media.date).toLocaleDateString('th-TH') : 'N/A'}
+                        </div>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-green-400 to-blue-500 text-white shadow-sm">
+                            ${media.subject || 'N/A'}
+                        </span>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap hidden lg:table-cell">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-purple-400 to-pink-500 text-white shadow-sm">
+                            ${media.grade || 'N/A'}
+                        </span>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap hidden md:table-cell">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${getTypeColor(media.type)} shadow-sm">
+                            ${getTypeIcon(media.type)} ${media.type || 'N/A'}
+                        </span>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4">
+                        <div class="text-sm font-semibold text-gray-900 leading-tight">
+                            ${media.title || 'N/A'}
+                            <div class="text-xs text-gray-500 mt-1 md:hidden">
+                                ${media.grade || 'N/A'} • ${media.type || 'N/A'}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            ${media.mediaLink ? `
+                                <a href="${media.mediaLink}" target="_blank" class="inline-flex items-center justify-center px-3 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-xs font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5" title="เปิดสื่อ">
+                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                    เปิดสื่อ
+                                </a>
+                            ` : '<span class="text-gray-400 text-xs px-3 py-2">ไม่มีลิงก์</span>'}
+                            ${media.editLink ? `
+                                <a href="${media.editLink}" target="_blank" class="inline-flex items-center justify-center px-3 py-2 bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-lg hover:from-green-600 hover:to-teal-700 transition-all duration-300 text-xs font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5" title="แก้ไขสื่อ">
+                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                    แก้ไข
+                                </a>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getTypeColor(type) {
+            const colors = {
+                'วิดีโอ': 'bg-gradient-to-r from-red-400 to-pink-500 text-white',
+                'เอกสาร': 'bg-gradient-to-r from-blue-400 to-indigo-500 text-white',
+                'รูปภาพ': 'bg-gradient-to-r from-yellow-400 to-orange-500 text-white',
+                'เสียง': 'bg-gradient-to-r from-pink-400 to-purple-500 text-white',
+                'เกม': 'bg-gradient-to-r from-indigo-400 to-purple-500 text-white',
+                'แบบทดสอบ': 'bg-gradient-to-r from-gray-400 to-gray-600 text-white',
+                'เว็บไซต์': 'bg-gradient-to-r from-teal-400 to-cyan-500 text-white',
+                'มัลติมีเดีย': 'bg-gradient-to-r from-orange-400 to-red-500 text-white'
+            };
+            return colors[type] || 'bg-gradient-to-r from-gray-400 to-gray-600 text-white';
+        }
+
+        function getTypeIcon(type) {
+            const icons = {
+                'วิดีโอ': '📹',
+                'เอกสาร': '📄',
+                'รูปภาพ': '🖼️',
+                'เสียง': '🎵',
+                'เกม': '🎮',
+                'แบบทดสอบ': '📝',
+                'เว็บไซต์': '🌐',
+                'มัลติมีเดีย': '🎬'
+            };
+            return icons[type] || '📋';
+        }
+
+        function showMessage(message, type = 'success') {
+            const messageDiv = document.createElement('div');
+            let bgColor = 'bg-green-500 text-white';
+            
+            if (type === 'error') {
+                bgColor = 'bg-red-500 text-white';
+            } else if (type === 'info') {
+                bgColor = 'bg-blue-500 text-white';
+            }
+            
+            messageDiv.className = `p-4 rounded-lg shadow-lg mb-4 transition-all duration-300 ${bgColor}`;
+            messageDiv.textContent = message;
+            
+            document.getElementById('messageContainer').appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100%)';
+                setTimeout(() => messageDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // เพิ่มข้อมูลทดสอบ
+        function addTestData() {
+            mediaData = [
+                {
+                    id: 'M001',
+                    date: '2024-01-15',
+                    subject: 'คณิตศาสตร์',
+                    grade: 'ม.1',
+                    type: 'วิดีโอ',
+                    title: 'สมการเชิงเส้นตัวแปรเดียว',
+                    mediaLink: 'https://www.youtube.com/watch?v=example1',
+                    editLink: 'https://docs.google.com/document/d/example1'
+                },
+                {
+                    id: 'P001',
+                    date: '2024-01-16',
+                    subject: 'ฟิสิกส์',
+                    grade: 'ม.4',
+                    type: 'เอกสาร',
+                    title: 'กฎของนิวตัน',
+                    mediaLink: 'https://drive.google.com/file/d/example2',
+                    editLink: ''
+                },
+                {
+                    id: 'C001',
+                    date: '2024-01-17',
+                    subject: 'เคมี',
+                    grade: 'ม.5',
+                    type: 'รูปภาพ',
+                    title: 'ตารางธาตุ',
+                    mediaLink: 'https://example.com/periodic-table.jpg',
+                    editLink: 'https://www.canva.com/design/example3'
+                },
+                {
+                    id: 'M002',
+                    date: '2024-01-18',
+                    subject: 'คณิตศาสตร์',
+                    grade: 'ม.3',
+                    type: 'เกม',
+                    title: 'เกมคูณหาร',
+                    mediaLink: 'https://example.com/math-game',
+                    editLink: ''
+                },
+                {
+                    id: 'B001',
+                    date: '2024-01-19',
+                    subject: 'ชีววิทยา',
+                    grade: 'ม.2',
+                    type: 'มัลติมีเดีย',
+                    title: 'ระบบหายใจของมนุษย์',
+                    mediaLink: 'https://example.com/respiratory-system',
+                    editLink: 'https://example.com/edit-respiratory'
+                },
+                {
+                    id: 'E001',
+                    date: '2024-01-20',
+                    subject: 'ภาษาอังกฤษ',
+                    grade: 'ม.6',
+                    type: 'แบบทดสอบ',
+                    title: 'Grammar Test - Present Perfect',
+                    mediaLink: 'https://forms.google.com/example',
+                    editLink: 'https://forms.google.com/edit/example'
+                },
+                {
+                    id: 'H001',
+                    date: '2024-01-21',
+                    subject: 'ประวัติศาสตร์',
+                    grade: 'ม.1',
+                    type: 'เว็บไซต์',
+                    title: 'อารยธรรมโบราณ',
+                    mediaLink: 'https://example.com/ancient-civilizations',
+                    editLink: ''
+                },
+                {
+                    id: 'A001',
+                    date: '2024-01-22',
+                    subject: 'ศิลปะ',
+                    grade: 'ม.3',
+                    type: 'เสียง',
+                    title: 'เสียงประกอบการวาดภาพ',
+                    mediaLink: 'https://example.com/art-audio.mp3',
+                    editLink: 'https://example.com/edit-audio'
+                }
+            ];
+            
+            console.log('📊 เพิ่มข้อมูลทดสอบ:', mediaData.length, 'รายการ');
+            renderTable();
+            showMessage('โหลดข้อมูลตัวอย่างเรียบร้อย (' + mediaData.length + ' รายการ)', 'info');
+        }
+
+        // อัพเดทเวลาใน footer
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('th-TH', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('lastUpdate').textContent = timeString;
+        }
+
+        // Initialize
+        console.log('🚀 Initializing application...');
+        
+        // อัพเดทเวลา
+        updateLastUpdateTime();
+        
+        // ลองโหลดข้อมูลจริงก่อน หากไม่ได้ให้ใช้ข้อมูลทดสอบ
+        loadData();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977bf53e77045805',t:'MTc1NjYzNzMzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
